@@ -19,6 +19,7 @@ export type Hotel = {
   id: string;
   name: string;
   location: string;
+  welcomeImage?: string;
   listings: Listing[];
   mode?: "demo" | "live";
   published?: boolean;
