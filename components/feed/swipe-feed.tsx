@@ -7,7 +7,7 @@ import type { Place } from '@/lib/places'
 import { OutroSlide } from './outro-slide'
 import { PlaceSlide } from './place-slide'
 import { TitleSlide } from './title-slide'
-import { HotelWelcomeSlide } from './hotel-welcome-slide'
+import { HotelWelcomeSlide, type HotelWelcomePosition } from './hotel-welcome-slide'
 
 const REWIND_EASE = [.83, 0, .17, 1] as const
 
