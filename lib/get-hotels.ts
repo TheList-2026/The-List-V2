@@ -36,10 +36,8 @@ export async function getHotels(): Promise<Hotel[]> {
   if (!token) return seed.hotels as Hotel[];
 
   // Preview reads test hotels; production reads live hotels.
-  const branch =
-    process.env.VERCEL_ENV === 'preview'
-      ? 'feature-hotel-welcome-preview'
-      : 'main';
+  // This test build is always pinned to the isolated hotel data branch.
+  const branch = 'feature-hotel-welcome-preview';
 
   try {
     const url =
