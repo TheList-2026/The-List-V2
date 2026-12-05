@@ -34,7 +34,7 @@ export async function getHotels(): Promise<Hotel[]> {
   // Preview reads test hotels; production reads live hotels.
   const branch =
     process.env.VERCEL_ENV === 'preview'
-      ? 'admin-v3-test'
+      ? 'feature-hotel-welcome-preview'
       : 'main';
 
   try {
