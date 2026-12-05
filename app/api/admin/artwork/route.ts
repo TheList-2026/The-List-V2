@@ -7,7 +7,8 @@ export const runtime = "nodejs";
 
 const OWNER = "TheList-2026";
 const REPO = "The-List-V2";
-const BRANCH = "hotel-artwork-storage";
+// Preview uploads must not change the shared live artwork storage branch.
+const BRANCH = process.env.VERCEL_ENV === "production" ? "hotel-artwork-storage" : "feature-hotel-welcome-preview";
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 
 export async function POST(req: NextRequest) {
