@@ -20,6 +20,10 @@ export type Hotel = {
   name: string;
   location: string;
   welcomeImage?: string;
+  welcomeEnabled?: boolean;
+  welcomeLogo?: string;
+  welcomeText?: string;
+  welcomeDisplayMode?: 'logo' | 'text' | 'both';
   welcomePosition?: 'top-left' | 'top-center' | 'top-right' | 'middle-left' | 'middle-center' | 'middle-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
   listings: Listing[];
   mode?: "demo" | "live";
