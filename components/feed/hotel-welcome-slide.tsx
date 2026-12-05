@@ -28,11 +28,16 @@ type Props = {
   image: string
   isActive: boolean
   position?: HotelWelcomePosition
+  logo?: string
+  text?: string
+  displayMode?: 'logo' | 'text' | 'both'
 }
 
-export function HotelWelcomeSlide({ hotelName, image, isActive, position = 'top-right' }: Props) {
+export function HotelWelcomeSlide({ hotelName, image, isActive, position = 'top-right', logo, text, displayMode }: Props) {
   const isVineta = /vineta/i.test(hotelName)
-  const wordmark = hotelName.toLocaleUpperCase('en-US')
+  const selectedLogo = logo || (isVineta ? '/images/vineta-emblem-preview.svg' : undefined)
+  const mode = displayMode || (selectedLogo ? 'logo' : 'text')
+  const wordmark = text || hotelName
 
   return (
     <section
@@ -64,30 +69,36 @@ export function HotelWelcomeSlide({ hotelName, image, isActive, position = 'top-
 
       <div className="relative z-10 flex h-full flex-col items-center">
         <div className={`flex w-full flex-1 px-5 text-center ${POSITION_CLASSES[position]}`}>
-          {isVineta ? (
-            <motion.div
-              initial={false}
-              animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 8 }}
-              transition={{ duration: 1.3, delay: .15, ease: [0.22, 1, 0.36, 1] }}
-              className="relative h-[clamp(112px,33vw,158px)] w-[clamp(112px,33vw,158px)] shrink-0"
-              style={{ filter: 'drop-shadow(0 2px 13px rgba(0,0,0,.5))' }}
-            >
-              <Image src="/images/vineta-emblem-preview.svg" alt="The Vineta Hotel, Palm Beach emblem" fill sizes="158px" className="object-contain" />
-            </motion.div>
-          ) : (
-          <motion.h1
+          <motion.div
             initial={false}
             animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 8 }}
-            transition={{ duration: 1.35, delay: .12, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-full whitespace-nowrap font-serif text-[clamp(1.4rem,5.5vw,2.2rem)] font-normal leading-none tracking-[.15em] text-ivory"
-            style={{
-              textShadow: '0 2px 12px rgba(0,0,0,.65)',
-              fontVariantLigatures: 'common-ligatures',
-            }}
+            transition={{ duration: 1.3, delay: .15, ease: [0.22, 1, 0.36, 1] }}
+            className="flex max-w-full flex-col items-center gap-1"
           >
-            {wordmark}
-          </motion.h1>
-          )}
+            {(mode === 'logo' || mode === 'both') && selectedLogo && (
+              <div
+                className="relative h-[clamp(112px,33vw,158px)] w-[clamp(112px,33vw,158px)] shrink-0"
+                style={{ filter: 'drop-shadow(0 2px 13px rgba(0,0,0,.5))' }}
+              >
+                <Image
+                  src={selectedLogo}
+                  alt={`${hotelName} logo`}
+                  fill
+                  unoptimized={selectedLogo.startsWith('https://') || selectedLogo.startsWith('data:')}
+                  sizes="158px"
+                  className="object-contain"
+                />
+              </div>
+            )}
+            {(mode === 'text' || mode === 'both') && (
+              <h1
+                className="max-w-full break-words font-serif text-[clamp(1.4rem,5.5vw,2.2rem)] font-normal leading-tight tracking-[.1em] text-ivory"
+                style={{ textShadow: '0 2px 12px rgba(0,0,0,.65)' }}
+              >
+                {wordmark}
+              </h1>
+            )}
+          </motion.div>
         </div>
 
         <motion.div
