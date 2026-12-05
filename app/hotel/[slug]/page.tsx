@@ -29,6 +29,7 @@ export default async function HotelPage({
       <SwipeFeed
         places={toPlaces(hotel)}
         hotelName={hotel.name}
+        hotelWelcomeImage={hotel.welcomeImage || (hotel.id === 'the-vineta' ? 'https://images.eu.ctfassets.net/og3b0tarlg4b/4o3PRgWdavmWcwthJjQKWC/e0aa3b8a59b96151f179c8891cc0b631/Via_Tolila_-_8385_P.png?fit=fill&fm=png&h=2380&w=3200' : undefined)}
       />
     </main>
   )
