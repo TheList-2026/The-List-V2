@@ -19,9 +19,12 @@ type Props = {
   hotelName: string
   hotelWelcomeImage?: string
   hotelWelcomePosition?: HotelWelcomePosition
+  hotelWelcomeLogo?: string
+  hotelWelcomeText?: string
+  hotelWelcomeDisplayMode?: 'logo' | 'text' | 'both'
 }
 
-export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePosition = 'top-right' }: Props) {
+export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePosition = 'top-right', hotelWelcomeLogo, hotelWelcomeText, hotelWelcomeDisplayMode }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const touchStartY = useRef<number | null>(null)
   const touchStartScroll = useRef(0)
@@ -274,6 +277,9 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePo
             hotelName={hotelName}
             image={hotelWelcomeImage}
             position={hotelWelcomePosition}
+            logo={hotelWelcomeLogo}
+            text={hotelWelcomeText}
+            displayMode={hotelWelcomeDisplayMode}
             isActive={activeIndex === 0}
           />
         )}
