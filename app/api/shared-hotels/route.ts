@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 
 const OWNER = "TheList-2026";
 const REPO = "The-List-V2";
-const BRANCH = process.env.VERCEL_ENV === "production" ? "main" : "feature-hotel-welcome-preview";
+// Sandbox is permanently pinned to its own data branch, never main.
+const BRANCH = "feature-hotel-welcome-preview";
 const FILE = "data/shared-hotels.json";
 
 const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BRANCH}`;
@@ -136,6 +137,7 @@ export async function GET() {
 }
 
 export async function PUT(req: NextRequest) {
+  if (process.env.VERCEL_ENV === 'production') return NextResponse.json({error:'Test admin writes are disabled in production.'},{status:403});
   const actor = sessionEmail(req);
 
   if (!actor) {
