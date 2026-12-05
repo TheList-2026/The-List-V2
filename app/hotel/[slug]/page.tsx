@@ -30,7 +30,10 @@ export default async function HotelPage({
         places={toPlaces(hotel)}
         hotelName={hotel.name}
         hotelWelcomePosition={hotel.welcomePosition || 'top-right'}
-        hotelWelcomeImage={hotel.welcomeImage || (hotel.id === 'the-vineta' ? 'https://images.eu.ctfassets.net/og3b0tarlg4b/4o3PRgWdavmWcwthJjQKWC/e0aa3b8a59b96151f179c8891cc0b631/Via_Tolila_-_8385_P.png?fit=fill&fm=png&h=2380&w=3200' : undefined)}
+        hotelWelcomeImage={hotel.welcomeEnabled === false ? undefined : (hotel.welcomeImage || (hotel.id === 'the-vineta' ? 'https://images.eu.ctfassets.net/og3b0tarlg4b/4o3PRgWdavmWcwthJjQKWC/e0aa3b8a59b96151f179c8891cc0b631/Via_Tolila_-_8385_P.png?fit=fill&fm=png&h=2380&w=3200' : undefined))}
+        hotelWelcomeLogo={hotel.welcomeLogo}
+        hotelWelcomeText={hotel.welcomeText}
+        hotelWelcomeDisplayMode={hotel.welcomeDisplayMode}
       />
     </main>
   )
