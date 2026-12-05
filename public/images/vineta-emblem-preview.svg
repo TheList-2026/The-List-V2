@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="The Vineta Hotel Palm Beach, Oetker Hotels Masterpiece Collection">
+<defs><path id="top" d="M 94,300 A 206,206 0 0,1 506,300"/><path id="bottom" d="M 91,335 A 209,209 0 0,0 509,335"/></defs>
+<g fill="none" stroke="white" stroke-linecap="butt" opacity=".88">
+<path d="M 104,278 A 199,199 0 0,1 159,151 M 441,151 A 199,199 0 0,1 496,278 M 104,356 A 199,199 0 0,0 161,448 M 439,448 A 199,199 0 0,0 496,356" stroke-width="5" stroke-dasharray="1 5"/>
+</g>
+<text fill="#fff" font-family="Georgia,'Times New Roman',serif" font-size="25" letter-spacing="2.7"><textPath href="#top" startOffset="50%" text-anchor="middle">OETKER HOTELS</textPath></text>
+<g fill="#fff"><path d="M 200 259 C 223 219 252 205 282 210 C 315 215 330 250 355 248 C 379 246 388 229 382 210 C 372 183 355 159 350 132 C 346 111 355 104 369 109 C 390 116 399 153 407 181 C 414 207 418 231 421 247 C 403 235 398 203 391 184 C 383 161 376 144 367 130 C 361 122 359 130 363 141 C 372 173 394 199 394 224 C 393 256 369 269 341 269 C 311 269 284 277 257 273 Z"/><path d="M 349 132 C 381 145 402 171 414 200 C 397 177 376 160 358 156 Z"/></g>
+<text x="300" y="349" fill="#fff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="35" letter-spacing="3.3" font-weight="300">THE VINETA HOTEL</text>
+<text x="300" y="388" fill="#fff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" letter-spacing="5.5">PALM BEACH</text>
+<text fill="#fff" font-family="Georgia,'Times New Roman',serif" font-size="23" letter-spacing="1.5"><textPath href="#bottom" startOffset="50%" text-anchor="middle">MASTERPIECE COLLECTION</textPath></text>
+</svg>
