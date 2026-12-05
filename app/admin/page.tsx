@@ -183,9 +183,11 @@ export default function AdminPage(){
           if (!response.ok||typeof data.image!=='string') {
             throw new Error(data.error||'Welcome artwork upload failed. Nothing was saved.');
           }
-          finalUrl=data.image;
-          uploaded.set(value,finalUrl);
+          const savedUrl: string = data.image;
+          finalUrl=savedUrl;
+          uploaded.set(value,savedUrl);
         }
+        if (!finalUrl) throw new Error('Welcome artwork upload returned no image URL.');
         welcome[key]=finalUrl;
       }
     }
