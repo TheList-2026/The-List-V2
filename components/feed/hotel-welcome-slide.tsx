@@ -1,8 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { ChevronUp } from 'lucide-react'
-import { SlideShell } from './slide-shell'
 
 type Props = {
   hotelName: string
@@ -11,41 +11,68 @@ type Props = {
 }
 
 export function HotelWelcomeSlide({ hotelName, image, isActive }: Props) {
+  const wordmark = hotelName.toLocaleUpperCase('en-US')
+
   return (
-    <SlideShell
-      image={image}
-      alt={`Welcome to ${hotelName}`}
-      isActive={isActive}
-      priority
-      label={`Welcome to ${hotelName}`}
-      centered
+    <section
+      aria-label={`Welcome to ${hotelName}`}
+      className="relative h-dvh w-full snap-start snap-always overflow-hidden bg-ink"
     >
-      <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-        <motion.h1
-          initial={false}
-          animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 12 }}
-          transition={{ duration: 1.3, delay: .2 }}
-          className="max-w-full font-serif text-[clamp(3.25rem,12vw,6rem)] font-light leading-none tracking-[.035em] text-ivory"
-          style={{ textShadow: '0 2px 22px rgba(0,0,0,.72)' }}
-        >
-          {hotelName}
-        </motion.h1>
-      </div>
       <motion.div
+        className="absolute inset-0"
         initial={false}
-        animate={{ opacity: isActive ? 1 : 0 }}
-        transition={{ duration: .9, delay: .8 }}
-        className="flex items-center justify-center pb-[max(2.5rem,env(safe-area-inset-bottom))]"
+        animate={{ scale: isActive ? 1 : 1.045 }}
+        transition={{ duration: 8, ease: [0.22, 1, 0.36, 1] }}
       >
-        <motion.span
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="flex size-10 items-center justify-center rounded-full border border-white/25 bg-black/20 backdrop-blur-md"
-          aria-hidden="true"
-        >
-          <ChevronUp className="size-4 stroke-[1.5] text-champagne" />
-        </motion.span>
+        <Image
+          src={image}
+          alt={`The facade of ${hotelName}`}
+          fill
+          priority
+          unoptimized={image.startsWith('https://') || image.startsWith('data:')}
+          sizes="(max-width:640px) 100vw,480px"
+          className="object-cover"
+        />
       </motion.div>
-    </SlideShell>
+
+      {/* A minimal veil to support the wordmark without hiding the architecture. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/5 to-black/45"
+      />
+
+      <div className="relative z-10 flex h-full flex-col items-center">
+        <div className="flex w-full flex-1 items-start justify-center px-5 pt-[31dvh] text-center">
+          <motion.h1
+            initial={false}
+            animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 8 }}
+            transition={{ duration: 1.35, delay: .12, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-full whitespace-nowrap font-serif text-[clamp(1.8rem,7vw,2.75rem)] font-normal leading-none tracking-[.15em] text-ivory"
+            style={{
+              textShadow: '0 2px 12px rgba(0,0,0,.65)',
+              fontVariantLigatures: 'common-ligatures',
+            }}
+          >
+            {wordmark}
+          </motion.h1>
+        </div>
+
+        <motion.div
+          initial={false}
+          animate={{ opacity: isActive ? .85 : 0 }}
+          transition={{ duration: 1, delay: .9 }}
+          className="pb-[max(2.25rem,env(safe-area-inset-bottom))]"
+        >
+          <motion.span
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex h-9 w-9 items-center justify-center"
+            aria-hidden="true"
+          >
+            <ChevronUp className="size-[18px] stroke-[1] text-ivory" />
+          </motion.span>
+        </motion.div>
+      </div>
+    </section>
   )
 }
