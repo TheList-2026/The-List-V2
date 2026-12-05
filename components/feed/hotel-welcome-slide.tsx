@@ -10,15 +10,17 @@ export type HotelWelcomePosition =
   | 'bottom-left' | 'bottom-center' | 'bottom-right'
 
 const POSITION_CLASSES: Record<HotelWelcomePosition, string> = {
-  'top-left': 'items-start justify-start pt-[max(3.5rem,env(safe-area-inset-top))]',
-  'top-center': 'items-center justify-start pt-[max(3.5rem,env(safe-area-inset-top))]',
-  'top-right': 'items-end justify-start pt-[max(3.5rem,env(safe-area-inset-top))]',
-  'middle-left': 'items-start justify-center',
-  'middle-center': 'items-center justify-center',
-  'middle-right': 'items-end justify-center',
-  'bottom-left': 'items-start justify-end pb-[max(6rem,env(safe-area-inset-bottom))]',
-  'bottom-center': 'items-center justify-end pb-[max(6rem,env(safe-area-inset-bottom))]',
-  'bottom-right': 'items-end justify-end pb-[max(6rem,env(safe-area-inset-bottom))]',
+  // This is a horizontal flex row: justify-* controls left/centre/right,
+  // and items-* controls top/middle/bottom.
+  'top-left': 'justify-start items-start pt-[max(2rem,env(safe-area-inset-top))]',
+  'top-center': 'justify-center items-start pt-[max(2rem,env(safe-area-inset-top))]',
+  'top-right': 'justify-end items-start pt-[max(2rem,env(safe-area-inset-top))]',
+  'middle-left': 'justify-start items-center',
+  'middle-center': 'justify-center items-center',
+  'middle-right': 'justify-end items-center',
+  'bottom-left': 'justify-start items-end pb-[max(5rem,env(safe-area-inset-bottom))]',
+  'bottom-center': 'justify-center items-end pb-[max(5rem,env(safe-area-inset-bottom))]',
+  'bottom-right': 'justify-end items-end pb-[max(5rem,env(safe-area-inset-bottom))]',
 }
 
 type Props = {
