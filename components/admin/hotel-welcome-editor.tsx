@@ -125,7 +125,7 @@ export function HotelWelcomeEditor({value,onChange,hotelName,imageFallback,logoF
         <div style={{position:'absolute',left:'50%',bottom:16,transform:'translateX(-50%)',color:'#f8f2ea',fontSize:22}}>⌃</div>
       </div>
     </div>}
-    <p style={{fontSize:11,color:'#ada397',lineHeight:1.6,marginTop:12}}>Preview only: changes stay in this test workspace. The hotel welcome image is saved separately from postcard artwork.</p>
+    <p style={{fontSize:11,color:'#ada397',lineHeight:1.6,marginTop:12}}>Changes save automatically to this hotel. You can switch the welcome screen off at any time without deleting uploaded images.</p>
     </div>
   </details>
 }
