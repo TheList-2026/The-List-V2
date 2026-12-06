@@ -7,6 +7,7 @@ import type { Place } from '@/lib/places'
 import { OutroSlide } from './outro-slide'
 import { PlaceSlide } from './place-slide'
 import { TitleSlide } from './title-slide'
+import { HotelWelcomeSlide, type HotelWelcomePosition } from './hotel-welcome-slide'
 
 const REWIND_EASE = [.83, 0, .17, 1] as const
 
@@ -16,9 +17,14 @@ const BRAND_POSITION =
 type Props = {
   places: Place[]
   hotelName: string
+  hotelWelcomeImage?: string
+  hotelWelcomePosition?: HotelWelcomePosition
+  hotelWelcomeLogo?: string
+  hotelWelcomeText?: string
+  hotelWelcomeDisplayMode?: 'logo' | 'text' | 'both'
 }
 
-export function SwipeFeed({ places, hotelName }: Props) {
+export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePosition = 'top-right', hotelWelcomeLogo, hotelWelcomeText, hotelWelcomeDisplayMode }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const touchStartY = useRef<number | null>(null)
   const touchStartScroll = useRef(0)
@@ -30,7 +36,9 @@ export function SwipeFeed({ places, hotelName }: Props) {
   const [darkBrand, setDarkBrand] = useState(false)
   const brandRef = useRef<HTMLButtonElement>(null)
 
-  const lastIndex = places.length + 1
+  const titleIndex = hotelWelcomeImage ? 1 : 0
+  const placeOffset = titleIndex + 1
+  const lastIndex = places.length + placeOffset
 
   useEffect(() => {
     const el = containerRef.current
@@ -56,7 +64,7 @@ export function SwipeFeed({ places, hotelName }: Props) {
     }
   }, [])
 
-  // Make the first upward swipe reliably open Postcard 01.
+  // Make the first upward swipe reliably advance to the next intro slide.
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
@@ -188,7 +196,7 @@ export function SwipeFeed({ places, hotelName }: Props) {
   }, [])
 
   const showChrome =
-    activeIndex > 0 && activeIndex < lastIndex && places[activeIndex - 1]?.showText !== false
+    activeIndex >= placeOffset && activeIndex < lastIndex && places[activeIndex - placeOffset]?.showText !== false
 
   useEffect(() => {
     setDarkBrand(false)
@@ -264,8 +272,20 @@ export function SwipeFeed({ places, hotelName }: Props) {
         ref={containerRef}
         className="no-scrollbar h-full snap-y snap-mandatory overflow-y-scroll overscroll-contain"
       >
+        {hotelWelcomeImage && (
+          <HotelWelcomeSlide
+            hotelName={hotelName}
+            image={hotelWelcomeImage}
+            position={hotelWelcomePosition}
+            logo={hotelWelcomeLogo}
+            text={hotelWelcomeText}
+            displayMode={hotelWelcomeDisplayMode}
+            isActive={activeIndex === 0}
+          />
+        )}
+
         <TitleSlide
-          isActive={activeIndex === 0}
+          isActive={activeIndex === titleIndex}
           count={places.length}
         />
 
@@ -275,7 +295,7 @@ export function SwipeFeed({ places, hotelName }: Props) {
             place={place}
             index={i + 1}
             total={places.length}
-            isActive={activeIndex === i + 1}
+            isActive={activeIndex === i + placeOffset}
           />
         ))}
 

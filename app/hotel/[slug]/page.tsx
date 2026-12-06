@@ -29,6 +29,11 @@ export default async function HotelPage({
       <SwipeFeed
         places={toPlaces(hotel)}
         hotelName={hotel.name}
+        hotelWelcomePosition={hotel.welcomePosition || 'top-right'}
+        hotelWelcomeImage={hotel.welcomeEnabled === true ? hotel.welcomeImage : undefined}
+        hotelWelcomeLogo={hotel.welcomeLogo}
+        hotelWelcomeText={hotel.welcomeText}
+        hotelWelcomeDisplayMode={hotel.welcomeDisplayMode}
       />
     </main>
   )
