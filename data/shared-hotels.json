@@ -156,7 +156,7 @@
       "welcomeLogo": "https://raw.githubusercontent.com/TheList-2026/The-List-V2/feature-hotel-welcome-preview/public/hotel-welcome-preview/0f2391f101c99c016d4e01619a962739476443e05f233e907b02b268004db368.png",
       "welcomeText": "",
       "welcomeDisplayMode": "logo",
-      "welcomePosition": "middle-center"
+      "welcomePosition": "bottom-left"
     },
     {
       "id": "the-vineta",
