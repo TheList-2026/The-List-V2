@@ -150,7 +150,9 @@
         }
       ],
       "mode": "demo",
-      "published": true
+      "published": true,
+      "welcomeEnabled": true,
+      "welcomeImage": "https://raw.githubusercontent.com/TheList-2026/The-List-V2/feature-hotel-welcome-preview/public/hotel-welcome-preview/cf5a75ed0bbc00ce5d17eb59da69f4544dbebb370cf922cdf54fc6656b4a20ae.png"
     },
     {
       "id": "the-vineta",
