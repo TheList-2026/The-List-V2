@@ -49,6 +49,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({image:`https://raw.githubusercontent.com/${OWNER}/${REPO}/${STORAGE_BRANCH}/${path}`},{headers:{"Cache-Control":"no-store"}});
   } catch(e) {
     console.error("Hotel welcome-artwork upload failed",e instanceof Error?e.message:"unknown");
-    return NextResponse.json({error:"Could not save the test image. No existing artwork was changed."},{status:502});
+    return NextResponse.json({error:"Could not save this image. Existing artwork was not changed."},{status:502});
   }
 }
