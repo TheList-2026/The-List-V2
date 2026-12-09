@@ -132,7 +132,7 @@ export function HotelWelcomeEditor({value,onChange,hotelName,imageFallback,logoF
         {image?<img src={image} alt="Hotel welcome background preview" style={{width:'100%',height:'100%',objectFit:'cover'}}/>:<div style={{display:'grid',placeItems:'center',height:'100%',fontSize:12,color:'#9a9287'}}>Upload a hotel photograph</div>}
         <div style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(0,0,0,.27),transparent 40%,rgba(0,0,0,.4))'}}/>
         {enabled&&<div style={{...rowPosition(position),maxWidth:'83%',textAlign:'center',filter:'drop-shadow(0 2px 7px #0009)'}}>
-          {(mode==='logo'||mode==='both')&&(logo?<img src={logo} alt="Hotel logo" style={{display:'block',width:90,height:90,objectFit:'contain',margin:'0 auto'}}/>:<div style={{fontSize:10,color:'white',border:'1px dashed white',padding:12}}>Upload logo</div>)}
+          {(mode==='logo'||mode==='both')&&(logo?<img src={logo} alt="Hotel logo" style={{display:'block',width:104,height:104,objectFit:'contain',margin:'0 auto'}}/>:<div style={{fontSize:10,color:'white',border:'1px dashed white',padding:12}}>Upload logo</div>)}
           {(mode==='text'||mode==='both')&&<div style={{fontFamily:'Georgia,serif',fontSize:mode==='text'?22:15,color:'#fff',textShadow:'0 2px 10px #000a',marginTop:mode==='both'?5:0}}>{text}</div>}
         </div>}
         <div style={{position:'absolute',left:'50%',bottom:16,transform:'translateX(-50%)',color:'#f8f2ea',fontSize:22}}>⌃</div>
