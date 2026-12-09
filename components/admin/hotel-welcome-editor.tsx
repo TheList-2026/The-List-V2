@@ -78,12 +78,25 @@ export function HotelWelcomeEditor({value,onChange,hotelName,imageFallback,logoF
         <span style={{fontFamily:'Georgia,serif',fontSize:17,color:'#e8e1d8'}}>Hotel welcome</span>
         <span style={{fontSize:11,color:'#a89f94'}}>Optional opening photograph · logo or text · placement</span>
       </span>
-      <span style={{fontSize:11,color:'#bfb3a3',whiteSpace:'nowrap'}}>{enabled?'Enabled':'Off'} &nbsp;⌄</span>
+      <span style={{display:'flex',alignItems:'center',gap:12}}>
+        <label
+          onClick={event=>event.stopPropagation()}
+          onKeyDown={event=>event.stopPropagation()}
+          style={{display:'inline-flex',alignItems:'center',gap:7,fontSize:12,color:'#dfd4c4',whiteSpace:'nowrap',cursor:'pointer'}}
+        >
+          <input
+            type="checkbox"
+            aria-label="Enable hotel welcome screen"
+            checked={enabled}
+            onChange={event=>change({welcomeEnabled:event.target.checked})}
+            onClick={event=>event.stopPropagation()}
+          />
+          Enable
+        </label>
+        <span aria-hidden="true" style={{fontSize:12,color:'#a79d90'}}>⌄</span>
+      </span>
     </summary>
-    <div style={{padding:'5px 17px 18px',borderTop:'1px solid #302e2a'}}>
-      <label style={{fontSize:12,display:'flex',gap:8,alignItems:'center',margin:'8px 0 12px',color:'#cfc5b9'}}>
-        <input type="checkbox" checked={enabled} onChange={e=>change({welcomeEnabled:e.target.checked})}/> Show welcome screen before The List
-      </label>
+    <div style={{padding:'5px 17px 18px',borderTop:'1px solid #302e2a'}}> 
     <p style={heading}>FULL-SCREEN HOTEL PHOTOGRAPH</p>
     <input aria-label="Upload hotel welcome photograph" style={{...field,padding:7}} type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>void upload(e.target.files?.[0],'image')}/>
     <div style={{fontSize:11,color:'#a9a096',marginTop:6}}>JPG, PNG or WebP · maximum 4 MB. Portrait photography works best on phones.</div>
