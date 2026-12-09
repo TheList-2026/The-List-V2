@@ -464,7 +464,13 @@
       ],
       "mode": "live",
       "published": true,
-      "sheetLink": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZX_BIMiAYSvS6SqH2e4uaAnQKxjUjMHbD6AGiaPqF9E1zkI0DczQWOuvGO0y3epht9VtGg3YAydAt/pub?output=csv"
+      "sheetLink": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZX_BIMiAYSvS6SqH2e4uaAnQKxjUjMHbD6AGiaPqF9E1zkI0DczQWOuvGO0y3epht9VtGg3YAydAt/pub?output=csv",
+      "welcomeImage": "https://raw.githubusercontent.com/TheList-2026/The-List-V2/hotel-artwork-storage/public/hotel-welcome/922a1fb4dfa9a3a2aac783ea900f79dd0e5cb3f39004689e2a185db56fb9f304.png",
+      "welcomeEnabled": true,
+      "welcomePosition": "top-right",
+      "welcomeText": "",
+      "welcomeDisplayMode": "logo",
+      "welcomeLogo": "https://raw.githubusercontent.com/TheList-2026/The-List-V2/hotel-artwork-storage/public/hotel-welcome/0e19b3b31993cf656458cfa23af74d62fef0c0bb1dda08b19f30360c164a656e.png"
     }
   ]
 }
