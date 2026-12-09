@@ -78,12 +78,25 @@ export function HotelWelcomeEditor({value,onChange,hotelName,imageFallback,logoF
         <span style={{fontFamily:'Georgia,serif',fontSize:17,color:'#e8e1d8'}}>Hotel welcome</span>
         <span style={{fontSize:11,color:'#a89f94'}}>Optional opening photograph · logo or text · placement</span>
       </span>
-      <span style={{fontSize:11,color:'#bfb3a3',whiteSpace:'nowrap'}}>{enabled?'Enabled':'Off'} &nbsp;⌄</span>
+      <span style={{display:'flex',alignItems:'center',gap:12}}>
+        <label
+          onClick={event=>event.stopPropagation()}
+          onKeyDown={event=>event.stopPropagation()}
+          style={{display:'inline-flex',alignItems:'center',gap:7,fontSize:12,color:'#dfd4c4',whiteSpace:'nowrap',cursor:'pointer'}}
+        >
+          <input
+            type="checkbox"
+            aria-label="Enable hotel welcome screen"
+            checked={enabled}
+            onChange={event=>change({welcomeEnabled:event.target.checked})}
+            onClick={event=>event.stopPropagation()}
+          />
+          Enable
+        </label>
+        <span aria-hidden="true" style={{fontSize:12,color:'#a79d90'}}>⌄</span>
+      </span>
     </summary>
-    <div style={{padding:'5px 17px 18px',borderTop:'1px solid #302e2a'}}>
-      <label style={{fontSize:12,display:'flex',gap:8,alignItems:'center',margin:'8px 0 12px',color:'#cfc5b9'}}>
-        <input type="checkbox" checked={enabled} onChange={e=>change({welcomeEnabled:e.target.checked})}/> Show welcome screen before The List
-      </label>
+    <div style={{padding:'5px 17px 18px',borderTop:'1px solid #302e2a'}}> 
     <p style={heading}>FULL-SCREEN HOTEL PHOTOGRAPH</p>
     <input aria-label="Upload hotel welcome photograph" style={{...field,padding:7}} type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>void upload(e.target.files?.[0],'image')}/>
     <div style={{fontSize:11,color:'#a9a096',marginTop:6}}>JPG, PNG or WebP · maximum 4 MB. Portrait photography works best on phones.</div>
@@ -119,7 +132,7 @@ export function HotelWelcomeEditor({value,onChange,hotelName,imageFallback,logoF
         {image?<img src={image} alt="Hotel welcome background preview" style={{width:'100%',height:'100%',objectFit:'cover'}}/>:<div style={{display:'grid',placeItems:'center',height:'100%',fontSize:12,color:'#9a9287'}}>Upload a hotel photograph</div>}
         <div style={{position:'absolute',inset:0,background:'linear-gradient(180deg,rgba(0,0,0,.27),transparent 40%,rgba(0,0,0,.4))'}}/>
         {enabled&&<div style={{...rowPosition(position),maxWidth:'83%',textAlign:'center',filter:'drop-shadow(0 2px 7px #0009)'}}>
-          {(mode==='logo'||mode==='both')&&(logo?<img src={logo} alt="Hotel logo" style={{display:'block',width:90,height:90,objectFit:'contain',margin:'0 auto'}}/>:<div style={{fontSize:10,color:'white',border:'1px dashed white',padding:12}}>Upload logo</div>)}
+          {(mode==='logo'||mode==='both')&&(logo?<img src={logo} alt="Hotel logo" style={{display:'block',width:104,height:104,objectFit:'contain',margin:'0 auto'}}/>:<div style={{fontSize:10,color:'white',border:'1px dashed white',padding:12}}>Upload logo</div>)}
           {(mode==='text'||mode==='both')&&<div style={{fontFamily:'Georgia,serif',fontSize:mode==='text'?22:15,color:'#fff',textShadow:'0 2px 10px #000a',marginTop:mode==='both'?5:0}}>{text}</div>}
         </div>}
         <div style={{position:'absolute',left:'50%',bottom:16,transform:'translateX(-50%)',color:'#f8f2ea',fontSize:22}}>⌃</div>

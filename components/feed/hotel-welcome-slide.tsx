@@ -76,7 +76,7 @@ export function HotelWelcomeSlide({ hotelName, image, isActive, position = 'top-
           >
             {(mode === 'logo' || mode === 'both') && selectedLogo && (
               <div
-                className="relative h-[clamp(112px,33vw,158px)] w-[clamp(112px,33vw,158px)] shrink-0"
+                className="relative h-[clamp(130px,38vw,182px)] w-[clamp(130px,38vw,182px)] shrink-0"
                 style={{ filter: 'drop-shadow(0 2px 13px rgba(0,0,0,.5))' }}
               >
                 <Image
@@ -84,7 +84,7 @@ export function HotelWelcomeSlide({ hotelName, image, isActive, position = 'top-
                   alt={`${hotelName} logo`}
                   fill
                   unoptimized={selectedLogo.startsWith('https://') || selectedLogo.startsWith('data:')}
-                  sizes="158px"
+                  sizes="182px"
                   className="object-contain"
                 />
               </div>
