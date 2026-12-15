@@ -164,9 +164,6 @@ export default function AdminPage(){
     if (hotel.welcomeEnabled && !hotel.welcomeImage) {
       throw new Error(`${hotel.name}: upload a welcome photograph before enabling this screen.`);
     }
-    if (hotel.welcomeEnabled && hotel.welcomeDisplayMode !== 'text' && !hotel.welcomeLogo) {
-      throw new Error(`${hotel.name}: upload a logo or choose Text Only before enabling.`);
-    }
     const welcome: WelcomeSettings = {
       welcomeEnabled: hotel.welcomeEnabled,
       welcomeImage: hotel.welcomeImage,
