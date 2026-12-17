@@ -42,7 +42,8 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage }: Props) {
   useEffect(() => {
     if (!hotelWelcomeImage) return
     const timer = window.setTimeout(() => setShowHotelIntro(false), 1500)
-    return () => window.clearTimeout(timer)
+    const finish = window.setTimeout(() => setIntroFinished(true), 2700)
+    return () => { window.clearTimeout(timer); window.clearTimeout(finish) }
   }, [hotelWelcomeImage])
 
   const titleIndex = 0
@@ -284,7 +285,7 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage }: Props) {
         inert={!introFinished}
       >
         <TitleSlide
-          isActive={introFinished && activeIndex === titleIndex}
+          isActive={activeIndex === titleIndex}
           count={places.length}
         />
 
@@ -306,19 +307,17 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage }: Props) {
         />
       </div>
 
-      <AnimatePresence onExitComplete={() => setIntroFinished(true)}>
-        {showHotelIntro && hotelWelcomeImage && (
-          <motion.div
-            key="hotel-intro"
-            className="absolute inset-0 z-40 overflow-hidden bg-ink"
-            initial={false}
-            exit={{ opacity: 0 }}
-            transition={{ duration: .45, ease: 'easeInOut' }}
-          >
-            <img src={hotelWelcomeImage} alt={`Welcome artwork for ${hotelName}`} className="h-full w-full object-cover" />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {hotelWelcomeImage && !introFinished && (
+        <div
+          className="absolute inset-0 z-40 overflow-hidden bg-ink"
+          style={{ opacity: showHotelIntro ? 1 : 0, transition: 'opacity 1000ms ease-in-out' }}
+          onTransitionEnd={event => {
+            if (event.target === event.currentTarget && event.propertyName === 'opacity' && !showHotelIntro) setIntroFinished(true)
+          }}
+        >
+          <img src={hotelWelcomeImage} alt={`Welcome artwork for ${hotelName}`} className="h-full w-full object-cover" />
+        </div>
+      )}
 
       <AnimatePresence>
         {showChrome && (
