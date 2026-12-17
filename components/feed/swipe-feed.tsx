@@ -7,7 +7,7 @@ import type { Place } from '@/lib/places'
 import { OutroSlide } from './outro-slide'
 import { PlaceSlide } from './place-slide'
 import { TitleSlide } from './title-slide'
-import { HotelWelcomeSlide, type HotelWelcomePosition } from './hotel-welcome-slide'
+import { type HotelWelcomePosition } from './hotel-welcome-slide'
 
 const REWIND_EASE = [.83, 0, .17, 1] as const
 
@@ -24,7 +24,7 @@ type Props = {
   hotelWelcomeDisplayMode?: 'logo' | 'text' | 'both'
 }
 
-export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePosition = 'top-right', hotelWelcomeLogo, hotelWelcomeText, hotelWelcomeDisplayMode }: Props) {
+export function SwipeFeed({ places, hotelName, hotelWelcomeImage }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const touchStartY = useRef<number | null>(null)
   const touchStartScroll = useRef(0)
@@ -36,7 +36,16 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePo
   const [darkBrand, setDarkBrand] = useState(false)
   const brandRef = useRef<HTMLButtonElement>(null)
 
-  const titleIndex = hotelWelcomeImage ? 1 : 0
+  const [showHotelIntro, setShowHotelIntro] = useState(!!hotelWelcomeImage)
+  const [introFinished, setIntroFinished] = useState(!hotelWelcomeImage)
+
+  useEffect(() => {
+    if (!hotelWelcomeImage) return
+    const timer = window.setTimeout(() => setShowHotelIntro(false), 1500)
+    return () => window.clearTimeout(timer)
+  }, [hotelWelcomeImage])
+
+  const titleIndex = 0
   const placeOffset = titleIndex + 1
   const lastIndex = places.length + placeOffset
 
@@ -270,22 +279,12 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePo
     <div className="relative mx-auto h-dvh w-full overflow-hidden bg-ink sm:max-w-[calc(100dvh*9/16)] sm:shadow-[0_0_80px_rgba(0,0,0,0.6)]">
       <div
         ref={containerRef}
-        className="no-scrollbar h-full snap-y snap-mandatory overflow-y-scroll overscroll-contain"
+        className="no-scrollbar h-full snap-y snap-mandatory overscroll-contain"
+        style={{ overflowY: introFinished ? "scroll" : "hidden" }}
+        inert={!introFinished}
       >
-        {hotelWelcomeImage && (
-          <HotelWelcomeSlide
-            hotelName={hotelName}
-            image={hotelWelcomeImage}
-            position={hotelWelcomePosition}
-            logo={hotelWelcomeLogo}
-            text={hotelWelcomeText}
-            displayMode={hotelWelcomeDisplayMode}
-            isActive={activeIndex === 0}
-          />
-        )}
-
         <TitleSlide
-          isActive={activeIndex === titleIndex}
+          isActive={introFinished && activeIndex === titleIndex}
           count={places.length}
         />
 
@@ -306,6 +305,20 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePo
           hotelName={hotelName}
         />
       </div>
+
+      <AnimatePresence onExitComplete={() => setIntroFinished(true)}>
+        {showHotelIntro && hotelWelcomeImage && (
+          <motion.div
+            key="hotel-intro"
+            className="absolute inset-0 z-40 overflow-hidden bg-ink"
+            initial={false}
+            exit={{ opacity: 0 }}
+            transition={{ duration: .45, ease: 'easeInOut' }}
+          >
+            <img src={hotelWelcomeImage} alt={`Welcome artwork for ${hotelName}`} className="h-full w-full object-cover" />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {showChrome && (
