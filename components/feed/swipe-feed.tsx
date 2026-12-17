@@ -287,6 +287,7 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage }: Props) {
         <TitleSlide
           isActive={activeIndex === titleIndex}
           count={places.length}
+          hotelName={hotelName}
         />
 
         {places.map((place, i) => (
