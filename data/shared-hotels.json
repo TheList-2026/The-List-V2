@@ -434,7 +434,7 @@
       "mode": "demo",
       "published": true,
       "sheetLink": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRZX_BIMiAYSvS6SqH2e4uaAnQKxjUjMHbD6AGiaPqF9E1zkI0DczQWOuvGO0y3epht9VtGg3YAydAt/pub?output=csv",
-      "welcomeEnabled": true,
+      "welcomeEnabled": false,
       "welcomeImage": "https://raw.githubusercontent.com/TheList-2026/The-List-V2/feature-hotel-welcome-preview/public/hotel-welcome/4265cae02f689e90be1e333d07469421928817f09c47316fadd94e2dd4488661.png"
     }
   ]
