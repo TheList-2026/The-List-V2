@@ -26,7 +26,7 @@ export function TitleSlide({
       label="Welcome"
       centered
     >
-      <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
+      <div className={`flex flex-1 flex-col items-center justify-center px-8 text-center ${hotelName ? "relative -top-[min(7dvh,3.5rem)]" : ""}`}>
         <motion.p
           initial={false}
           animate={
@@ -37,7 +37,7 @@ export function TitleSlide({
           transition={{ duration: 1, delay: .2, ease }}
           className={`text-[10px] font-medium uppercase text-champagne ${hotelName ? "tracking-[0.3em]" : "tracking-[0.42em]"}`}
         >
-          {hotelName ? 'From the concierge at' : intro.eyebrow}
+          {hotelName ? 'Created with the concierge at' : intro.eyebrow}
         </motion.p>
 
         {hotelName && (
