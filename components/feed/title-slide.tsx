@@ -37,7 +37,7 @@ export function TitleSlide({
           transition={{ duration: 1, delay: .2, ease }}
           className={`text-[10px] font-medium uppercase text-champagne ${hotelName ? "tracking-[0.3em]" : "tracking-[0.42em]"}`}
         >
-          {hotelName ? 'Created with the concierge at' : intro.eyebrow}
+          {hotelName ? 'Curated with the concierge at' : intro.eyebrow}
         </motion.p>
 
         {hotelName && (
