@@ -26,9 +26,6 @@ type Props = {
 
 export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePosition = 'top-right', hotelWelcomeLogo, hotelWelcomeText, hotelWelcomeDisplayMode }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const touchStartY = useRef<number | null>(null)
-  const touchStartScroll = useRef(0)
-  const firstSlideAnimating = useRef(false)
   const isRewindingRef = useRef(false)
 
   const [activeIndex, setActiveIndex] = useState(0)
@@ -40,126 +37,39 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePo
   const placeOffset = titleIndex + 1
   const lastIndex = places.length + placeOffset
 
+  // Let the browser own touch momentum and native CSS scroll snapping.
+  // Activate slide effects only once the scrolling has settled.
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
 
-    let frame = 0
+    let settleTimer: number | undefined
+
+    const syncActive = () => {
+      window.clearTimeout(settleTimer)
+      if (isRewindingRef.current || !el.clientHeight) return
+      const index = Math.round(el.scrollTop / el.clientHeight)
+      setActiveIndex(Math.max(0, Math.min(el.children.length - 1, index)))
+    }
 
     const onScroll = () => {
-      cancelAnimationFrame(frame)
-
-      frame = requestAnimationFrame(() => {
-        setActiveIndex(
-          Math.round(el.scrollTop / el.clientHeight)
-        )
-      })
+      window.clearTimeout(settleTimer)
+      // Fallback for browsers without scrollend.
+      settleTimer = window.setTimeout(syncActive, 150)
     }
 
     el.addEventListener('scroll', onScroll, { passive: true })
+    el.addEventListener('scrollend', syncActive)
+    window.addEventListener('resize', onScroll)
+    syncActive()
 
     return () => {
       el.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(frame)
+      el.removeEventListener('scrollend', syncActive)
+      window.removeEventListener('resize', onScroll)
+      window.clearTimeout(settleTimer)
     }
   }, [])
-
-  // Make the first upward swipe reliably advance to the next intro slide.
-  useEffect(() => {
-    const el = containerRef.current
-    if (!el) return
-
-    const onTouchStart = (event: TouchEvent) => {
-      if (event.touches.length !== 1) {
-        touchStartY.current = null
-        return
-      }
-
-      touchStartY.current = event.touches[0].clientY
-      touchStartScroll.current = el.scrollTop
-    }
-
-    const onTouchEnd = (event: TouchEvent) => {
-      const startY = touchStartY.current
-      touchStartY.current = null
-
-      if (
-        startY === null ||
-        event.changedTouches.length !== 1 ||
-        firstSlideAnimating.current ||
-        isRewindingRef.current ||
-        places.length === 0
-      ) {
-        return
-      }
-
-      const distance =
-        startY - event.changedTouches[0].clientY
-
-      // Only handle upward gestures beginning on the welcome screen.
-      if (
-        distance < 25 ||
-        touchStartScroll.current > el.clientHeight * .1
-      ) {
-        return
-      }
-
-      firstSlideAnimating.current = true
-
-      // Temporarily disable snapping so the browser cannot
-      // pull the feed back to the welcome screen.
-      el.style.scrollSnapType = 'none'
-
-      const destination = el.clientHeight
-
-      const finish = () => {
-        el.scrollTop = destination
-        el.style.scrollSnapType = ''
-        firstSlideAnimating.current = false
-        setActiveIndex(1)
-      }
-
-      if (
-        window.matchMedia(
-          '(prefers-reduced-motion: reduce)'
-        ).matches
-      ) {
-        finish()
-        return
-      }
-
-      animate(el.scrollTop, destination, {
-        duration: .5,
-        ease: [.22, 1, .36, 1],
-        onUpdate: (value) => {
-          el.scrollTop = value
-        },
-        onComplete: finish,
-      })
-    }
-
-    const onTouchCancel = () => {
-      touchStartY.current = null
-    }
-
-    el.addEventListener('touchstart', onTouchStart, {
-      passive: true,
-    })
-
-    el.addEventListener('touchend', onTouchEnd, {
-      passive: true,
-    })
-
-    el.addEventListener('touchcancel', onTouchCancel, {
-      passive: true,
-    })
-
-    return () => {
-      el.removeEventListener('touchstart', onTouchStart)
-      el.removeEventListener('touchend', onTouchEnd)
-      el.removeEventListener('touchcancel', onTouchCancel)
-    }
-  }, [places.length])
 
   const backToTop = useCallback(() => {
     const el = containerRef.current
@@ -254,15 +164,12 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePo
     }
     artwork.addEventListener('load', load)
     window.addEventListener('resize', schedule)
-    containerRef.current?.addEventListener('scroll', schedule, { passive: true })
-    const container = containerRef.current
     if (artwork.complete) load()
     return () => {
       cancelled = true
       cancelAnimationFrame(frame)
       artwork.removeEventListener('load', load)
       window.removeEventListener('resize', schedule)
-      container?.removeEventListener('scroll', schedule)
     }
   }, [activeIndex, showChrome, places])
 
@@ -270,7 +177,7 @@ export function SwipeFeed({ places, hotelName, hotelWelcomeImage, hotelWelcomePo
     <div className="relative mx-auto h-dvh w-full overflow-hidden bg-ink sm:max-w-[calc(100dvh*9/16)] sm:shadow-[0_0_80px_rgba(0,0,0,0.6)]">
       <div
         ref={containerRef}
-        className="no-scrollbar h-full snap-y snap-mandatory overflow-y-scroll overscroll-contain"
+        className="no-scrollbar h-full snap-y snap-mandatory overflow-y-scroll overscroll-contain [&>section]:h-full [&>section]:shrink-0"
       >
         {hotelWelcomeImage && (
           <HotelWelcomeSlide
