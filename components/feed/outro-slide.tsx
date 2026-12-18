@@ -39,7 +39,7 @@ export function OutroSlide({
           {intro.title}
         </p>
         <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-champagne">
-          From the concierge at
+          Curated with
         </p>
 
         <h2 className="mt-4 font-serif text-2xl font-light uppercase tracking-[0.12em] text-ivory">
