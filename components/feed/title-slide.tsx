@@ -11,9 +11,11 @@ const ease = [.22, 1, .36, 1] as const
 export function TitleSlide({
   isActive,
   count,
+  hotelName,
 }: {
   isActive: boolean
   count: number
+  hotelName?: string
 }) {
   return (
     <SlideShell
@@ -24,6 +26,18 @@ export function TitleSlide({
       label="Welcome"
       centered
     >
+      {hotelName && (
+        <motion.div
+          initial={false}
+          animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          transition={{ duration: 1, delay: .2, ease }}
+          className="pointer-events-none absolute inset-x-0 top-[max(4.5dvh,calc(env(safe-area-inset-top)+0.75rem))] px-6 text-center text-[10px] font-medium uppercase leading-relaxed tracking-[0.42em] text-champagne"
+        >
+          <p>Curated with</p>
+          <p className="mt-2 text-balance">{hotelName}</p>
+        </motion.div>
+      )}
+
       <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
         <motion.p
           initial={false}
