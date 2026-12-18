@@ -46,6 +46,7 @@ export function PlaceSlide({
       image={place.image}
       alt={`${place.name}, ${place.category.toLowerCase()} in ${place.location}`}
       isActive={isActive}
+      priority={index === 1}
       label={`${place.name} – ${index} of ${total}`}
     >
       {/* BUSINESS DETAILS */}
