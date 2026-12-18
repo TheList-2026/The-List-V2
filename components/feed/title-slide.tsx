@@ -34,7 +34,7 @@ export function TitleSlide({
           className="pointer-events-none absolute inset-x-0 top-[max(4.5dvh,calc(env(safe-area-inset-top)+0.75rem))] px-6 text-center text-[10px] font-medium uppercase leading-relaxed tracking-[0.42em] text-champagne"
         >
           <p>Curated with</p>
-          <p className="mt-2 text-balance">{hotelName}</p>
+          <p className="mt-2 text-balance font-serif font-light">{hotelName}</p>
         </motion.div>
       )}
 
