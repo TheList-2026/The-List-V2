@@ -26,7 +26,19 @@ export function TitleSlide({
       label="Welcome"
       centered
     >
-      <div className={`flex flex-1 flex-col items-center justify-center px-8 text-center ${hotelName ? "relative -top-[min(7dvh,3.5rem)]" : ""}`}>
+      {hotelName && (
+        <motion.div
+          initial={false}
+          animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          transition={{ duration: 1, delay: .2, ease }}
+          className="pointer-events-none absolute inset-x-0 top-[max(4.5dvh,calc(env(safe-area-inset-top)+0.75rem))] px-6 text-center text-[10px] font-medium uppercase leading-relaxed tracking-[0.42em] text-champagne"
+        >
+          <p>Curated with</p>
+          <p className="mt-2 text-balance">{hotelName}</p>
+        </motion.div>
+      )}
+
+      <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
         <motion.p
           initial={false}
           animate={
@@ -35,21 +47,10 @@ export function TitleSlide({
               : { opacity: 0, y: 12 }
           }
           transition={{ duration: 1, delay: .2, ease }}
-          className={`text-[10px] font-medium uppercase text-champagne ${hotelName ? "tracking-[0.3em]" : "tracking-[0.42em]"}`}
+          className="text-[10px] font-medium uppercase tracking-[0.42em] text-champagne"
         >
-          {hotelName ? 'Curated with the concierge at' : intro.eyebrow}
+          {intro.eyebrow}
         </motion.p>
-
-        {hotelName && (
-          <motion.h2
-            initial={false}
-            animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: 1, delay: .2, ease }}
-            className="mt-4 text-balance font-serif text-2xl font-light uppercase tracking-[0.12em] text-ivory"
-          >
-            {hotelName}
-          </motion.h2>
-        )}
 
         <h1 className="mt-6 whitespace-nowrap font-serif text-[3.25rem] font-light leading-none text-ivory">
           <motion.span
